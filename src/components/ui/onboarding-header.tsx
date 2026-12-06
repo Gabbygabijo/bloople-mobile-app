@@ -8,12 +8,22 @@ import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native
 interface OnboardingHeaderProps {
   currentStep: number;
   totalSteps: number;
-  stepTitle: string; // e.g., "About You"
+  stepTitle: string; // e.g., "About you"
   onBack?: () => void;
   progressStep?: number;
+  subStep?: number;
+  totalSubSteps?: number;
 }
 
-export function OnboardingHeader({ currentStep, totalSteps, stepTitle, onBack, progressStep }: OnboardingHeaderProps) {
+export function OnboardingHeader({
+  currentStep,
+  totalSteps,
+  stepTitle,
+  onBack,
+  progressStep,
+  subStep,
+  totalSubSteps,
+}: OnboardingHeaderProps) {
   const router = useRouter();
 
   const handleBack = () => {
@@ -40,7 +50,30 @@ export function OnboardingHeader({ currentStep, totalSteps, stepTitle, onBack, p
         )}
       </TouchableOpacity>
 
-      <Text style={styles.stepTitle}>{stepTitle}</Text>
+      <View style={styles.titleRow}>
+        <Text style={styles.stepTitle}>{stepTitle}</Text>
+
+        {totalSubSteps !== undefined &&
+          totalSubSteps > 1 &&
+          subStep !== undefined &&
+          subStep > 0 && (
+            <View
+              style={styles.subStepsContainer}
+              accessible
+              accessibilityLabel={`Step ${subStep} of ${totalSubSteps} in ${stepTitle}`}
+            >
+              {Array.from({ length: totalSubSteps }).map((_, index) => (
+                <View
+                  key={index}
+                  style={[
+                    styles.subStepDot,
+                    index < subStep ? styles.subStepActive : styles.subStepInactive,
+                  ]}
+                />
+              ))}
+            </View>
+          )}
+      </View>
 
       <View style={styles.progressContainer}>
         {Array.from({ length: totalSteps }).map((_, index) => (
@@ -77,11 +110,34 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    marginBottom: 8,
+  },
   stepTitle: {
+    flexShrink: 1,
     fontFamily: 'Manrope_600SemiBold',
     fontSize: 12,
     color: colorPalette.primaryText,
-    marginBottom: 8,
+  },
+  subStepsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  subStepDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  subStepActive: {
+    backgroundColor: colorPalette.primary,
+  },
+  subStepInactive: {
+    backgroundColor: '#D2D2D2',
   },
   progressContainer: {
     flexDirection: 'row',

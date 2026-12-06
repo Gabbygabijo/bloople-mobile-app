@@ -13,6 +13,8 @@ interface OnboardingLayoutProps {
   stepTitle: string;
   onBack?: () => void;
   progressStep?: number;
+  subStep?: number;
+  totalSubSteps?: number;
 }
 
 export function OnboardingLayout({ 
@@ -21,12 +23,14 @@ export function OnboardingLayout({
   totalSteps, 
   stepTitle,
   onBack,
-  progressStep
+  progressStep,
+  subStep,
+  totalSubSteps,
 }: OnboardingLayoutProps) {
   return (
     <ThemedView style={{ flex: 1 }}>
       <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-        <KeyboardAvoidingView 
+        <KeyboardAvoidingView
           style={{ flex: 1 }} 
           behavior={'padding'}// {Platform.OS === 'ios' ? 'padding' : undefined}
         >
@@ -36,6 +40,8 @@ export function OnboardingLayout({
             stepTitle={stepTitle}
             onBack={onBack}
             progressStep={progressStep}
+            subStep={subStep}
+            totalSubSteps={totalSubSteps}
           />
           {children}
         </KeyboardAvoidingView>
