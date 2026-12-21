@@ -70,12 +70,16 @@ export default function OnboardingScreen() {
   let StepComponent;
   let stepTitle = '';
   let progressStep = 1;
+  let subStep = 1;
+  let totalSubSteps = 1;
 
   switch (currentStep) {
     case 1:
       StepComponent = <AboutYouStep onContinue={handleNextStep} />;
-      stepTitle = 'About You';
+      stepTitle = 'About you';
       progressStep = 1;
+      subStep = 1;
+      totalSubSteps = 1;
       break;
     case 2:
       StepComponent = (
@@ -84,18 +88,24 @@ export default function OnboardingScreen() {
           initialSelection={onboardingData.fitStatus}
         />
       );
-      stepTitle = isSkippingSize ? 'Your fit (1/2)' : 'Your fit (1/3)';
+      stepTitle = 'Your fit';
       progressStep = 2;
+      subStep = 1;
+      totalSubSteps = isSkippingSize ? 2 : 3;
       break;
     case 3:
       StepComponent = <YourFitStep2 onContinue={handleNextStep} />;
-      stepTitle = 'Your fit (2/3)';
+      stepTitle = 'Your fit';
       progressStep = 2;
+      subStep = 2;
+      totalSubSteps = 3;
       break;
     case 4:
       StepComponent = <YourFitStep3 onContinue={handleNextStep} />;
-      stepTitle = isSkippingSize ? 'Your fit (2/2)' : 'Your fit (3/3)';
+      stepTitle = 'Your fit';
       progressStep = 2;
+      subStep = isSkippingSize ? 2 : 3;
+      totalSubSteps = isSkippingSize ? 2 : 3;
       break;
     case 5:
       StepComponent = (
@@ -104,8 +114,10 @@ export default function OnboardingScreen() {
           initialSelections={onboardingData.biggestStruggles}
         />
       );
-      stepTitle = 'Your lifestyle (1/4)';
+      stepTitle = 'Your lifestyle';
       progressStep = 3;
+      subStep = 1;
+      totalSubSteps = 4;
       break;
     case 6:
       StepComponent = (
@@ -114,8 +126,10 @@ export default function OnboardingScreen() {
           initialSelections={onboardingData.shoppingCategories}
         />
       );
-      stepTitle = 'Your lifestyle (2/4)';
+      stepTitle = 'Your lifestyle';
       progressStep = 3;
+      subStep = 2;
+      totalSubSteps = 4;
       break;
     case 7:
       StepComponent = (
@@ -124,8 +138,10 @@ export default function OnboardingScreen() {
           initialSelections={onboardingData.clothesWorkFor}
         />
       );
-      stepTitle = 'Your lifestyle (3/4)';
+      stepTitle = 'Your lifestyle';
       progressStep = 3;
+      subStep = 3;
+      totalSubSteps = 4;
       break;
     case 8:
       StepComponent = (
@@ -134,8 +150,10 @@ export default function OnboardingScreen() {
           initialSelections={onboardingData.mattersMost}
         />
       );
-      stepTitle = 'Your lifestyle (4/4)';
+      stepTitle = 'Your lifestyle';
       progressStep = 3;
+      subStep = 4;
+      totalSubSteps = 4;
       break;
     case 9:
       StepComponent = (
@@ -144,8 +162,10 @@ export default function OnboardingScreen() {
           initialSelections={onboardingData.preferredStyles}
         />
       );
-      stepTitle = 'Your style (1/3)';
+      stepTitle = 'Your style';
       progressStep = 4;
+      subStep = 1;
+      totalSubSteps = 3;
       break;
     case 10:
       StepComponent = (
@@ -154,8 +174,10 @@ export default function OnboardingScreen() {
           initialSelections={onboardingData.braStyles}
         />
       );
-      stepTitle = 'Your style (2/3)';
+      stepTitle = 'Your style';
       progressStep = 4;
+      subStep = 2;
+      totalSubSteps = 3;
       break;
     case 11:
       StepComponent = (
@@ -164,13 +186,17 @@ export default function OnboardingScreen() {
           initialSelection={onboardingData.pricePreference}
         />
       );
-      stepTitle = 'Your style (3/3)';
+      stepTitle = 'Your style';
       progressStep = 4;
+      subStep = 3;
+      totalSubSteps = 3;
       break;
     default:
       StepComponent = <AboutYouStep onContinue={handleNextStep} />;
-      stepTitle = 'About You';
+      stepTitle = 'About you';
       progressStep = 1;
+      subStep = 1;
+      totalSubSteps = 1;
   }
 
   if (currentStep === 12) {
@@ -189,6 +215,8 @@ export default function OnboardingScreen() {
       totalSteps={totalSteps} 
       stepTitle={stepTitle}
       progressStep={progressStep}
+      subStep={subStep}
+      totalSubSteps={totalSubSteps}
       onBack={handleBack}
     >
       {StepComponent}
