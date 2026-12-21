@@ -21,8 +21,8 @@ export function OnboardingHeader({
   stepTitle,
   onBack,
   progressStep,
-  subStep,
-  totalSubSteps,
+  // subStep,
+  // totalSubSteps,
 }: OnboardingHeaderProps) {
   const router = useRouter();
 
@@ -53,7 +53,8 @@ export function OnboardingHeader({
       <View style={styles.titleRow}>
         <Text style={styles.stepTitle}>{stepTitle}</Text>
 
-        {totalSubSteps !== undefined &&
+        {/* Sub-step indicator temporarily disabled; using main steps indicator only. */}
+        {/* {totalSubSteps !== undefined &&
           totalSubSteps > 1 &&
           subStep !== undefined &&
           subStep > 0 && (
@@ -72,7 +73,7 @@ export function OnboardingHeader({
                 />
               ))}
             </View>
-          )}
+          )} */}
       </View>
 
       <View style={styles.progressContainer}>
@@ -123,22 +124,22 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colorPalette.primaryText,
   },
-  subStepsContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  subStepDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-  },
-  subStepActive: {
-    backgroundColor: colorPalette.primary,
-  },
-  subStepInactive: {
-    backgroundColor: '#D2D2D2',
-  },
+  // subStepsContainer: {
+  //   flexDirection: 'row',
+  //   alignItems: 'center',
+  //   gap: 5,
+  // },
+  // subStepDot: {
+  //   width: 6,
+  //   height: 6,
+  //   borderRadius: 3,
+  // },
+  // subStepActive: {
+  //   backgroundColor: colorPalette.primary,
+  // },
+  // subStepInactive: {
+  //   backgroundColor: '#D2D2D2',
+  // },
   progressContainer: {
     flexDirection: 'row',
     gap: 8,

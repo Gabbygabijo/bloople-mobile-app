@@ -10,6 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import GetStartedSvg from '../assets/svgs/GetStartedSvg';
 import ActionButton from './buttons/ActionButton';
 import { ThemedText } from './themed-text';
 
@@ -59,11 +60,12 @@ export function WelcomeScreen({ onGetStarted }: WelcomeScreenProps) {
 
         {/* ── Hero image ── */}
         <View style={styles.heroContainer}>
-          <Image
+          {/* <Image
             style={styles.heroImage}
             source={require('@/assets/images/getstarted-image.png')}
             contentFit="contain"
-          />
+          /> */}
+          <GetStartedSvg style={styles.heroImage} />
         </View>
 
         {/* ── Body copy ── */}
